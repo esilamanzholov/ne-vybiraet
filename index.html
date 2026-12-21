@@ -511,5 +511,14 @@ var WHATSAPP_CREATIVE_MESSAGES = {
 })();
 
 </script>
+<script>
+/* Цель Метрики mid_cta: нажатие ранней кнопки, которая ведет к блоку записи */
+(function(){var sent=false;
+document.querySelectorAll('a[href="#zapis"],a[href="#final-booking"],a[href="#diagnostic-booking"]').forEach(function(a){
+  a.addEventListener("click",function(){if(sent)return;sent=true;
+    try{if(window.ym)ym(YM_ID,"reachGoal","mid_cta");}catch(e){}
+    try{if(window.clarity)clarity("event","mid_cta");}catch(e){}
+  });});})();
+</script>
 </body>
 </html>

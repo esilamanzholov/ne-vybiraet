@@ -495,6 +495,7 @@ var WHATSAPP_CREATIVE_MESSAGES = {
   // Глубина прочтения: цели scroll_25, scroll_50, scroll_75, scroll_100
   var marks = [25, 50, 75, 100], sent = {};
   function checkScroll() {
+    if (window.__midJump) return; // после прыжка ранней кнопкой дочитывание не засчитываем
     var doc = document.documentElement;
     var total = doc.scrollHeight - window.innerHeight;
     var pct = total > 0 ? (window.scrollY / total) * 100 : 100;
@@ -515,7 +516,7 @@ var WHATSAPP_CREATIVE_MESSAGES = {
 /* Цель Метрики mid_cta: нажатие ранней кнопки, которая ведет к блоку записи */
 (function(){var sent=false;
 document.querySelectorAll('a[href="#zapis"],a[href="#final-booking"],a[href="#diagnostic-booking"]').forEach(function(a){
-  a.addEventListener("click",function(){if(sent)return;sent=true;
+  a.addEventListener("click",function(){window.__midJump=true;if(sent)return;sent=true;
     try{if(window.ym)ym(YM_ID,"reachGoal","mid_cta");}catch(e){}
     try{if(window.clarity)clarity("event","mid_cta");}catch(e){}
   });});})();
